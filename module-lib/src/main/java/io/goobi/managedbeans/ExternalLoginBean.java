@@ -223,18 +223,19 @@ public class ExternalLoginBean implements Serializable {
             if (!isLoginValide(accountName)) {
                 accountNameErrorMessage = Helper.getTranslation("loginWrongCharacter");
                 accountNameValid = false;
-            }
-            // check that the account name was not used yet
-            String query = "login='" + StringEscapeUtils.escapeSql(accountName) + "'";
+            } else {
+                // check that the account name was not used yet
+                String query = "login='" + StringEscapeUtils.escapeSql(accountName) + "'";
 
-            try {
-                int num = new UserManager().getHitSize(null, query, null);
-                if (num > 0) {
-                    accountNameErrorMessage = Helper.getTranslation("loginBereitsVergeben");
-                    accountNameValid = false;
+                try {
+                    int num = new UserManager().getHitSize(null, query, null);
+                    if (num > 0) {
+                        accountNameErrorMessage = Helper.getTranslation("loginBereitsVergeben");
+                        accountNameValid = false;
+                    }
+                } catch (DAOException e) {
+                    log.error(e);
                 }
-            } catch (DAOException e) {
-                log.error(e);
             }
         }
 
