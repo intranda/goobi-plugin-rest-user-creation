@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.dbutils.QueryRunner;
 import org.apache.commons.lang.StringUtils;
 import org.goobi.api.mail.SendMail;
@@ -17,6 +16,7 @@ import org.goobi.beans.User;
 import org.goobi.production.flow.jobs.AbstractGoobiJob;
 
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.persistence.managers.MySQLHelper;
 import de.sub.goobi.persistence.managers.UserManager;
 import jakarta.servlet.annotation.WebListener;
@@ -38,7 +38,7 @@ public class MailReminderJob extends AbstractGoobiJob {
         LocalDateTime current = LocalDateTime.now();
 
         XMLConfiguration conf = ConfigPlugins.getPluginConfig("intranda_administration_deliveryManagement");
-        conf.setExpressionEngine(new XPathExpressionEngine());
+        conf.setExpressionEngine(new SafeXPathExpressionEngine());
         String sqlMonthly = conf.getString("/reminder/query[@type='month']");
         String sqlQuarterly = conf.getString("/reminder/query[@type='quarter']");
         String sqlYearly = conf.getString("/reminder/query[@type='year']");

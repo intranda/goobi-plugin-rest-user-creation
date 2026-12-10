@@ -14,7 +14,6 @@ import javax.naming.ConfigurationException;
 
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang.StringEscapeUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.validator.routines.EmailValidator;
@@ -28,6 +27,7 @@ import org.goobi.beans.User.UserStatus;
 
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.forms.NavigationForm;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.helper.JwtHelper;
@@ -164,7 +164,7 @@ public class ExternalLoginBean implements Serializable {
 
     private void readConfiguration() {
         XMLConfiguration conf = ConfigPlugins.getPluginConfig(CONFIGURATION_NAME);
-        conf.setExpressionEngine(new XPathExpressionEngine());
+        conf.setExpressionEngine(new SafeXPathExpressionEngine());
         privacyStatement = conf.getString("/privacyStatement");
 
         privacyLink = conf.getString("/privacyLink");
